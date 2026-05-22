@@ -1,0 +1,77 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       String  @id @default(uuid())
+  email    String  @unique
+  password String
+  groups   Group[]
+}
+
+model Message {
+  id         String             @id @default(uuid())
+  title      String
+  content    String?
+  sender     String
+  createdAt  DateTime           @default(now())
+  recipients MessageRecipient[]
+}
+
+model Employee {
+  id               Int      @id
+  personId         String   @unique @default(uuid())
+  orgId            String
+  firstName        String
+  lastName         String
+  email            String?  @unique
+  workMobile       String?
+  workPhone        String?
+  workTitle        String?
+  createDate       DateTime @default(now())
+  lastModifiedDate DateTime @updatedAt
+
+  groups            Group[]            @relation("GroupToEmployee")
+  messageRecipients MessageRecipient[]
+}
+
+model MessageRecipient {
+  messageId      String
+  message        Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  employeeId     Int
+  employee       Employee @relation(fields: [employeeId], references: [id])
+  firstName      String
+  lastName       String
+  orgId          String
+  workTitle      String
+  deliveryStatus String
+  receivedAt     DateTime
+
+  @@id([messageId, employeeId])
+}
+
+model Group {
+  id          Int     @id @default(autoincrement())
+  name        String
+  description String?
+
+  createdBy String
+  user      User   @relation(fields: [userId], references: [id])
+  userId    String
+
+  createdAt        DateTime @default(now())
+  lastModifiedDate DateTime @updatedAt
+
+  employees Employee[] @relation("GroupToEmployee")
+}
