@@ -25,8 +25,7 @@ FROM base AS dependencies
 COPY package.json yarn.lock ./
 COPY prisma ./prisma
 
-RUN --mount=type=cache,target=/usr/local/share/.cache/yarn \
-    corepack enable && \
+RUN corepack enable && \
     yarn config set network-timeout 600000 -g && \
     yarn install --frozen-lockfile --network-concurrency 1
 
