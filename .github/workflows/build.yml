@@ -34,6 +34,6 @@ jobs:
           file: ./client/Dockerfile
           target: runner
           push: true
-          tags: ghcr.io/public-service-as-a-service/web-app-nidhogg:latest
+          tags: ghcr.io/sundsvallskommun/web-app-nidhogg:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
