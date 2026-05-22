@@ -26,7 +26,9 @@ COPY package.json yarn.lock ./
 COPY prisma ./prisma
 
 RUN --mount=type=cache,target=/usr/local/share/.cache/yarn \
-    corepack enable && yarn install --frozen-lockfile
+    corepack enable && \
+    yarn config set network-timeout 600000 -g && \
+    yarn install --frozen-lockfile --network-concurrency 1
 
 # ============================================
 # Stage 2: Build Next.js application
