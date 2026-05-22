@@ -21,9 +21,6 @@ jobs:
         id: version
         run: echo "version=$(jq -r .version client/package.json)" >> "$GITHUB_OUTPUT"
 
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
-
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -50,7 +47,6 @@ jobs:
           context: ./client
           file: ./client/Dockerfile
           target: runner
-          platforms: linux/amd64,linux/arm64
           push: true
           tags: |
             ghcr.io/sundsvallskommun/web-app-nidhogg:latest
