@@ -6,7 +6,7 @@ web-app-nidhogg – Next.js application with extended middleware and authenticat
 
 Make sure you have the following installed:
 
-- Node.js v15+ (or NVM to manage versions)
+- Node.js v20+ (or NVM to manage versions)
 - Yarn v1.22.22
 - Docker (for local MySQL development)
 
