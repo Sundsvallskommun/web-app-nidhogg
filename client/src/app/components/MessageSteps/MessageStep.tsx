@@ -45,12 +45,6 @@ const MessageStep = ({
         </div>
         <div className="flex flex-col md:flex-row gap-8">
           <CheckboxCard
-            label={t("checkboxes.teamsLabel")}
-            description={t("checkboxes.teamsDesc")}
-            handleItems={handleChannels}
-            items={channels}
-          />
-          <CheckboxCard
             label={t("checkboxes.smsLabel")}
             description={t("checkboxes.smsDesc")}
             handleItems={handleChannels}

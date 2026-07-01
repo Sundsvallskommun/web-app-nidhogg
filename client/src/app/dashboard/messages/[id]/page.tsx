@@ -36,12 +36,8 @@ const MessageDetails = () => {
   }, [id]);
 
   const getMessageType = () => {
-    if (message?.messageType === "TEAMS") {
-      return t("channels.teams");
-    } else if (message?.messageType === "SMS") {
+    if (message?.messageType === "SMS") {
       return t("channels.sms");
-    } else {
-      return t("channels.both");
     }
   };
 

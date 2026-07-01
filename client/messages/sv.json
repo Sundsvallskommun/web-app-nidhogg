@@ -17,9 +17,7 @@
     "channelLabel": "Utskickskanal",
     "notFound": "Meddelandet hittades inte",
     "channels": {
-      "sms": "SMS",
-      "teams": "Microsoft Teams",
-      "both": "SMS och Microsoft Teams"
+      "sms": "SMS"
     }
   },
   "AppBar": {
@@ -75,8 +73,6 @@
     "sectionTitle": "Skriv meddelande",
     "recipients": "Valda mottagare",
     "checkboxes": {
-      "teamsLabel": "Microsoft Teams",
-      "teamsDesc": "Skicka meddelande via Teams",
       "smsLabel": "SMS",
       "smsDesc": "Skicka meddelande via SMS"
     },

@@ -62,12 +62,7 @@ const ViewStep = ({
   const handleSend = () => {
     const getMessageType = (channels: string[]) => {
       const hasSMS = channels.includes("SMS");
-      const hasTeams = channels.includes("Microsoft Teams");
-
-      if (hasSMS && hasTeams) return "TEAMS_AND_SMS";
-      if (hasTeams) return "TEAMS";
       if (hasSMS) return "SMS";
-
       return "NONE";
     };
 
