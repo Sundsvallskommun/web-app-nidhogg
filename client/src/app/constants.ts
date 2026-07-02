@@ -70,7 +70,9 @@ export const ADMIN_PATHS: NavPath[] = [
   {
     url: API_ENDPOINTS.msLogin,
     title: "TeamsSender",
-    isVisible: true,
+    //currently set to false to hide the TeamsSenderLogin
+    //set to true if using TeamsSender
+    isVisible: false,
     isExternal: true,
   },
 ];
